@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>香港通讯市场基础资料调研</title>
+<style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#172033;
+      --muted:#667085;
+      --line:#e5e7eb;
+      --primary:#315efb;
+      --primary-soft:#eef2ff;
+      --success:#12805c;
+      --warning:#b54708;
+      --shadow:0 10px 30px rgba(16,24,40,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.65;
+    }
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .hero{
+      background:linear-gradient(135deg,#12204a,#315efb);
+      color:#fff;
+      padding:54px 24px 74px;
+    }
+    .hero-inner,.container{max-width:1240px;margin:0 auto}
+    .eyebrow{
+      display:inline-block;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.24);
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:13px;
+    }
+    h1{font-size:38px;line-height:1.2;margin:18px 0 12px}
+    .hero p{max-width:850px;color:rgba(255,255,255,.84);margin:0}
+    .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+    .meta span{background:rgba(255,255,255,.1);padding:7px 11px;border-radius:10px}
+    .container{padding:0 24px 60px;margin-top:-34px}
+    .toolbar{
+      position:sticky;top:0;z-index:20;
+      display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(10px);
+      padding:15px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+    .toolbar input,.toolbar select{
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:10px 12px;
+      min-height:42px;
+      background:#fff;
+      color:var(--text);
+    }
+    .toolbar input{flex:1;min-width:240px}
+    .toolbar button{
+      border:0;background:var(--primary);color:#fff;
+      border-radius:10px;padding:10px 16px;cursor:pointer;
+    }
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .kpi strong{display:block;font-size:28px;margin-top:6px}
+    .kpi span{color:var(--muted);font-size:14px}
+    section{scroll-margin-top:90px;margin-top:24px}
+    .section-title{
+      display:flex;align-items:end;justify-content:space-between;gap:18px;
+      margin:34px 0 14px;
+    }
+    .section-title h2{margin:0;font-size:27px}
+    .section-title p{margin:0;color:var(--muted)}
+    .operator{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      margin-bottom:22px;
+    }
+    .operator-header{
+      padding:22px 24px;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#fff,#fafbff);
+    }
+    .operator-header h3{margin:0;font-size:23px}
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:999px;
+      background:var(--primary-soft);
+      color:var(--primary);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .operator-body{padding:22px 24px}
+    .operator-body p{margin-top:0}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+    table{width:100%;border-collapse:collapse;min-width:820px;background:#fff}
+    th,td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+    th{background:#f8fafc;font-size:13px;color:#475467}
+    tr:last-child td{border-bottom:0}
+    .note{
+      border-left:4px solid var(--primary);
+      background:var(--primary-soft);
+      padding:14px 16px;
+      border-radius:10px;
+      margin:16px 0;
+    }
+    .warning{
+      border-left-color:#f79009;
+      background:#fff7ed;
+    }
+    .list{margin:10px 0 0;padding-left:22px}
+    .source-list{display:grid;gap:10px}
+    .source-item{
+      padding:13px 14px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+      word-break:break-word;
+    }
+    .comparison td:first-child{font-weight:700;white-space:nowrap}
+    .hidden{display:none !important}
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:34px 20px 46px;
+      font-size:13px;
+    }
+    @media(max-width:900px){
+      .grid{grid-template-columns:1fr}
+      h1{font-size:30px}
+      .container{padding:0 14px 40px}
+      .operator-header{align-items:flex-start;flex-direction:column}
+    }
+    @media print{
+      .toolbar{display:none}
+      body{background:#fff}
+      .hero{padding:28px 20px}
+      .container{margin-top:0}
+      .card,.operator{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+<header class="hero">
+<div class="hero-inner">
+<span class="eyebrow">BUSINESS RESEARCH · HONG KONG TELECOM</span>
+<h1>香港通讯市场基础资料调研</h1>
+<p>覆盖 CMHK、3HK、csl、1O1O、SmarTone、香港宽频及代表性数字品牌，整理月费、合约、本地及跨境数据、限速、漫游、优惠条件和资料来源。</p>
+<div class="meta">
+<span>资料截点：2026-07-16</span>
+<span>币种：港元 HK$</span>
+<span>官方资料优先</span>
+</div>
+</div>
+</header>
+<main class="container">
+<div class="toolbar">
+<input id="searchInput" placeholder="搜索运营商、套餐、优惠或关键词…" type="search"/>
+<select id="operatorFilter">
+<option value="all">全部品牌</option>
+<option value="CMHK">CMHK</option>
+<option value="3HK">3HK</option>
+<option value="csl">csl</option>
+<option value="1O1O">1O1O</option>
+<option value="SmarTone">SmarTone</option>
+<option value="HKBN">香港宽频</option>
+<option value="Digital">数字／虚拟品牌</option>
+</select>
+<button onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+<section class="grid">
+<div class="card kpi"><span>覆盖品牌</span><strong>10+</strong><div>含主要网络商及数字品牌</div></div>
+<div class="card kpi"><span>主流合约期</span><strong>24个月</strong><div>部分计划为无合约、12、30或36个月</div></div>
+<div class="card kpi"><span>重点竞争维度</span><strong>8项</strong><div>价格、数据、跨境、限速、权益、渠道、优惠、有效期</div></div>
+</section>
+<section>
+<div class="section-title">
+<div><h2>市场概览</h2><p>香港流动通讯品牌可分为网络运营商、宽频捆绑品牌及数字／虚拟品牌。</p></div>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>类别</th><th>代表品牌</th><th>主要特点</th></tr></thead>
+<tbody>
+<tr><td>综合网络运营商</td><td>CMHK、3HK、csl、1O1O、SmarTone</td><td>自有网络、套餐体系完整、手机合约和跨境服务较丰富。</td></tr>
+<tr><td>宽频捆绑品牌</td><td>香港宽频 HKBN / N mobile</td><td>通过宽频、家居服务和流动通讯组合销售。</td></tr>
+<tr><td>数字／虚拟品牌</td><td>MO+、Club SIM、SoSIM、Birdie</td><td>网上申请、价格较低、合约较灵活，但门市和人工服务较少。</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="operators">
+<div class="section-title">
+<div><h2>主要运营商套餐</h2><p>价格为公开渠道可见报价快照，正式申请前应以结账页或门市为准。</p></div>
+</div>
+<article class="operator searchable" data-operator="CMHK">
+<div class="operator-header"><h3>中国移动香港 CMHK</h3><span class="tag">大湾区能力突出</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>套餐</th><th>月费／折实月费</th><th>合约期</th><th>本地数据</th><th>用完后</th><th>跨境及权益</th><th>大湾区/内地/澳门数据安排</th><th>数据共享方式</th><th>限速规则</th></tr></thead>
+<tbody>
+<tr><td>本地5G 30GB计划</td><td>限时约 $98</td><td>以申请页为准，常见24个月</td><td>30GB 5G</td><td>需按具体计划核实</td><td>适合本地数据用户</td><td>3GB内地及澳门/大湾区数据（视具体计划）</td><td>通常独立额度</td><td>部分计划高速用尽后最高1Mbps或按条款执行</td></tr>
+<tr><td>5G极致100计划</td><td>按渠道优惠计算</td><td>常见24个月</td><td>100GB 5G</td><td>其后最高5Mbps</td><td>每月500个本地网内短讯</td><td>按计划提供大湾区数据</td><td>按商品规则</td><td>5Mbps或按具体计划条款</td></tr>
+<tr><td>5G大湾区计划</td><td>按15GB、30GB等档次</td><td>多为24个月</td><td>香港及大湾区组合数据</td><td>依具体条款</td><td>内地澳门数据、IDD、副卡及一卡两号选择</td><td>香港及大湾区组合数据</td><td>可能为独立跨境数据池</td><td>依计划公平使用及限速规则</td></tr>
+<tr><td>5.5G全球通 Privilege</td><td>约 $399 起</td><td>依计划而定</td><td>约210GB起</td><td>公平使用或限速</td><td>跨境、漫游及高端权益</td><td>中港澳/全球漫游组合</td><td>按计划</td><td>公平使用或限速</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="list">
+<li>新上台、携号转台和网上申请通常可获得较低月费或额外数据。</li>
+<li>家庭副卡、手机优惠、免月费及 MyLink 积分需按活动页确认。</li>
+<li>大湾区计划是否含内地号码、一卡两号及IDD，应按商品编号核对。</li>
+</ul>
+</div>
+</article>
+<article class="operator searchable" data-operator="3HK">
+<div class="operator-header"><h3>3香港 3HK</h3><span class="tag">跨境及世界计划丰富</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>套餐类型</th><th>月费／折实月费</th><th>合约期</th><th>数据</th><th>用完后</th><th>主要权益</th><th>大湾区/内地/澳门数据安排</th><th>数据共享方式</th><th>限速规则</th></tr></thead>
+<tbody>
+<tr><td>指定5G转台计划</td><td>折实约 $100 起</td><td>多为24个月</td><td>30GB起</td><td>依计划限速</td><td>最多免6个月、内地澳门额外数据</td><td>内地澳门额外数据/中港澳共享数据</td><td>三地共享</td><td>香港本地高速用尽后最高1Mbps</td></tr>
+<tr><td>中港澳数据自游行</td><td>按数据档次</td><td>多为24个月</td><td>香港、内地、澳门共享</td><td>按计划限速</td><td>三地无需换卡</td><td>香港、内地、澳门共享</td><td>三地共享</td><td>按计划限速</td></tr>
+<tr><td>世界PLAN</td><td>$198 起</td><td>常见24个月</td><td>10GB至200GB</td><td>香港本地其后最高1Mbps</td><td>漫游通话、内地澳门通话及行政费优惠</td><td>全球/地区共享数据</td><td>地区共享</td><td>香港本地其后最高1Mbps</td></tr>
+<tr><td>港日数据计划</td><td>$168 起</td><td>按申请页</td><td>30GB起</td><td>按计划</td><td>香港及日本数据通用</td><td>香港及日本等指定地区数据</td><td>指定地区共享</td><td>按计划</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">部分优惠仅适用于网上携号转台客户，“平均月费”通常已将免月费或回赠摊分。</div>
+</div>
+</article>
+<article class="operator searchable" data-operator="csl">
+<div class="operator-header"><h3>csl</h3><span class="tag">套餐与手机回赠体系完整</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>项目</th><th>一般安排</th><th>大湾区/内地/澳门数据安排</th><th>数据共享方式</th><th>限速规则</th></tr></thead>
+<tbody>
+<tr><td>常见合约期</td><td>24个月或36个月</td><td>中港澳数据组合20GB/40GB/60GB等</td><td>本地池+三地池</td><td>按计划，其后可能512kbps</td></tr>
+<tr><td>行政费</td><td>常见 $18／月</td><td>内地澳门通常需额外漫游组合</td><td>独立额度</td><td>30/60GB后1Mbps；100GB以上档次更高速度</td></tr>
+<tr><td>手机计划</td><td>可能要求预缴，再分期回赠至账户</td><td>内地澳门通常需额外漫游组合</td><td>独立额度</td><td>30/60GB后1Mbps；100GB以上档次更高速度</td></tr>
+<tr><td>额外SIM卡</td><td>公开标准月费约 $120</td><td>内地澳门通常需额外漫游组合</td><td>独立额度</td><td>30/60GB后1Mbps；100GB以上档次更高速度</td></tr>
+<tr><td>数据用完</td><td>可能限速、按量收费或购买额外数据组合，依套餐而定</td><td>内地澳门通常需额外漫游组合</td><td>独立额度</td><td>30/60GB后1Mbps；100GB以上档次更高速度</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="list">
+<li>设有本地5G、中港澳、亚太、多用户及大专学生 U-Plan。</li>
+<li>指定计划提供 The Club 积分、手机电子券及网上专享回赠。</li>
+<li>对比时必须将行政费、预缴及合约后恢复价格计入。</li>
+</ul>
+</div>
+</article>
+<article class="operator searchable" data-operator="1O1O">
+<div class="operator-header"><h3>1O1O</h3><span class="tag">高端及商务定位</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>项目</th><th>典型安排</th><th>大湾区/内地/澳门数据安排</th><th>数据共享方式</th><th>限速规则</th></tr></thead>
+<tbody>
+<tr><td>月费门槛</td><td>一般高于 csl 大众计划</td><td>中港澳、亚太或全球数据组合</td><td>视具体计划</td><td>需按具体1O1O计划条款确认</td></tr>
+<tr><td>合约期</td><td>常见24或36个月</td><td>适用于高端漫游客户</td><td>视计划</td><td>无统一公开限速表</td></tr>
+<tr><td>数据</td><td>本地5G、中港澳、亚太或全球共享数据</td><td>适用于高端漫游客户</td><td>视计划</td><td>无统一公开限速表</td></tr>
+<tr><td>服务</td><td>24小时个人助理、海外支援</td><td>适用于高端漫游客户</td><td>视计划</td><td>无统一公开限速表</td></tr>
+<tr><td>奖励</td><td>The Club 积分、手机券及合作商户权益</td><td>适用于高端漫游客户</td><td>视计划</td><td>无统一公开限速表</td></tr>
+</tbody>
+</table>
+</div>
+<p>更适合经常出差、重视专人客服和漫游支援的商务用户；从纯数据单价看通常不是最低价。</p>
+</div>
+</article>
+<article class="operator searchable" data-operator="SmarTone">
+<div class="operator-header"><h3>SmarTone 数码通</h3><span class="tag">本地5G与跨境组合</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>计划档次</th><th>折实月费</th><th>原计划月费</th><th>数据</th><th>合约优惠</th><th>大湾区/内地/澳门数据安排</th><th>数据共享方式</th><th>限速规则</th></tr></thead>
+<tbody>
+<tr><td>指定 SIM Only A</td><td>$239</td><td>$398</td><td>80GB＋30GB额外本地数据</td><td>每月回赠 $159</td><td>30GB/60GB/110GB/180GB对应内地澳门数据组合</td><td>独立额度</td><td>高速用尽后最高1Mbps</td></tr>
+<tr><td>指定 SIM Only B</td><td>$299</td><td>$398</td><td>80GB＋30GB额外本地数据</td><td>每月回赠 $99</td><td>提供中港澳及亚太数据组合</td><td>独立或指定地区组合</td><td>按计划条款</td></tr>
+<tr><td>指定 SIM Only C</td><td>$399</td><td>$498</td><td>150GB＋30GB额外本地数据</td><td>每月回赠 $99</td><td>提供中港澳及亚太数据组合</td><td>独立或指定地区组合</td><td>按计划条款</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="list">
+<li>部分计划合约可达30个月。</li>
+<li>提供中国内地及澳门数据、亚太数据及中港澳储值卡。</li>
+<li>合约结束后可能按当时同等服务计划收费。</li>
+</ul>
+</div>
+</article>
+<article class="operator searchable" data-operator="HKBN">
+<div class="operator-header"><h3>香港宽频 HKBN / N mobile</h3><span class="tag">宽频捆绑优势</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>月费</th><th>合约期</th><th>本地数据</th><th>内地／澳门数据</th><th>本地通话</th><th>行政费</th><th>大湾区/内地/澳门数据安排</th><th>数据共享方式</th><th>限速规则</th></tr></thead>
+<tbody>
+<tr><td>$98</td><td>24个月</td><td>30GB 5G</td><td>4GB</td><td>3,000分钟</td><td>合约期内豁免 $28</td><td>主页显示4GB内地澳门等组合</td><td>独立额度</td><td>公开页面未明确</td></tr>
+<tr><td>$124</td><td>依申请页</td><td>60GB 5G</td><td>1GB</td><td>依计划</td><td>依优惠</td><td>按计划提供跨境数据</td><td>独立额度</td><td>需按最终条款确认</td></tr>
+<tr><td>$148</td><td>依申请页</td><td>100GB 5G</td><td>3GB</td><td>依计划</td><td>依优惠</td><td>包含指定地区漫游数据</td><td>独立额度</td><td>需按最终条款确认</td></tr>
+<tr><td>$118起跨境计划</td><td>常见24个月</td><td>本地5G＋亚太或大湾区数据</td><td>按计划</td><td>依计划</td><td>依优惠</td><td>亚太或大湾区数据组合</td><td>按计划</td><td>需按计划确认</td></tr>
+</tbody>
+</table>
+</div>
+<p>适合与家居宽频、电视或其他服务组合购买；转台客户常有行政费豁免和延后生效安排。</p>
+</div>
+</article>
+<article class="operator searchable" data-operator="Digital">
+<div class="operator-header"><h3>代表性数字／虚拟品牌</h3><span class="tag">低门槛及线上办理</span></div>
+<div class="operator-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>品牌</th><th>定位</th><th>主要特点</th><th>注意事项</th></tr></thead>
+<tbody>
+<tr><td>MO+</td><td>3香港旗下数字品牌</td><td>5G平均月费约 $66 起、网上开户、eSIM</td><td>平均月费通常已摊分回赠或免月费</td></tr>
+<tr><td>Club SIM</td><td>HKT生态数字品牌</td><td>App购买组合、无长期合约、The Club积分</td><td>计划经常在App内更新</td></tr>
+<tr><td>SoSIM</td><td>储值卡及线上组合</td><td>零售渠道广、数据组合灵活</td><td>价格与限速规则调整较频繁</td></tr>
+<tr><td>Birdie</td><td>线上流动通讯品牌</td><td>数字化客服、灵活或无合约</td><td>正式引用前需再次核对最新官方页面</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+</section>
+<section>
+<div class="section-title"><div><h2>优惠及参与条件对比</h2><p>同一品牌在网上、门市、电话销售和合作渠道可能存在不同价格。</p></div></div>
+<div class="table-wrap">
+<table class="comparison">
+<thead><tr><th>品牌</th><th>网上申请</th><th>携号转台</th><th>学生</th><th>家庭／副卡</th><th>长者</th><th>信用卡／自动转账</th></tr></thead>
+<tbody>
+<tr><td>CMHK</td><td>常有网上专享价</td><td>额外数据或免月费</td><td>有学生计划</td><td>较完整</td><td>个别时期推出</td><td>部分回赠要求指定方式</td></tr>
+<tr><td>3HK</td><td>转台优惠突出</td><td>最多免6个月等</td><td>有相关计划</td><td>多用户计划</td><td>视活动</td><td>个别优惠要求自动转账</td></tr>
+<tr><td>csl</td><td>网上专享回赠</td><td>指定折扣</td><td>5G U-Plan</td><td>多用户及额外SIM</td><td>视活动</td><td>预缴或自动付款常见</td></tr>
+<tr><td>1O1O</td><td>可线上登记</td><td>高端转台礼遇</td><td>非主要市场</td><td>共享数据</td><td>非主要市场</td><td>常涉及预缴和自动付款</td></tr>
+<tr><td>SmarTone</td><td>网上上台优惠</td><td>回赠较多</td><td>有大专计划</td><td>家庭组合</td><td>视活动</td><td>月费回赠可能有条件</td></tr>
+<tr><td>HKBN</td><td>网上申请方便</td><td>行政费豁免、延后生效</td><td>非核心卖点</td><td>家居组合明显</td><td>视活动</td><td>捆绑服务或自动转账较常见</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<div class="section-title"><div><h2>折实月费计算</h2><p>广告月费不一定等于每月真实支出。</p></div></div>
+<div class="card">
+<div class="note"><strong>公式：</strong>（基本月费＋行政费＋必要增值服务＋预缴－账单回赠－免月费）÷ 合约月数</div>
+<p><strong>示例：</strong>标准月费 $198、24个月、行政费 $18／月、免6个月基本月费，则：</p>
+<p><code>($198 × 18 + $18 × 24) ÷ 24 = $166.50／月</code></p>
+<p>手机礼券、积分和里数不应直接按现金等值扣减，除非确实可用于抵扣账单。</p>
+</div>
+</section>
+<section>
+<div class="section-title"><div><h2>选购建议</h2><p>按用户场景而非单看广告月费。</p></div></div>
+<div class="grid">
+<div class="card"><h3>价格型客户</h3><p>重点比较 MO+、HKBN、CMHK本地计划及3HK网上转台计划。</p></div>
+<div class="card"><h3>经常往返内地／澳门</h3><p>重点比较 CMHK大湾区、3HK三地数据、SmarTone直通、csl中港澳及HKBN跨境计划。</p></div>
+<div class="card"><h3>海外出差／家庭用户</h3><p>海外出差关注3HK世界PLAN和1O1O；家庭用户重点比较副卡、共享数据和宽频捆绑。</p></div>
+</div>
+</section>
+<section>
+<div class="section-title"><div><h2>资料来源</h2><p>以下为本调研使用或引用的官方入口。</p></div></div>
+<div class="source-list">
+<div class="source-item"><strong>CMHK 套餐：</strong> <a href="https://www.hk.chinamobile.com/tc/home/plan" rel="noopener" target="_blank">https://www.hk.chinamobile.com/tc/home/plan</a></div>
+<div class="source-item"><strong>3HK 5G计划：</strong> <a href="https://web.three.com.hk/plans/5g/index.html" rel="noopener" target="_blank">https://web.three.com.hk/plans/5g/index.html</a></div>
+<div class="source-item"><strong>3HK 世界PLAN：</strong> <a href="https://web.three.com.hk/3hkworld/index-en.html" rel="noopener" target="_blank">https://web.three.com.hk/3hkworld/index-en.html</a></div>
+<div class="source-item"><strong>csl 5G计划：</strong> <a href="https://www.hkcsl.com/en/5g_service_plan/" rel="noopener" target="_blank">https://www.hkcsl.com/en/5g_service_plan/</a></div>
+<div class="source-item"><strong>1O1O：</strong> <a href="https://1010.hkcsl.com/en/home" rel="noopener" target="_blank">https://1010.hkcsl.com/en/home</a></div>
+<div class="source-item"><strong>SmarTone 5G：</strong> <a href="https://www.smartone.com/tc/home/mobile-service-plans/5G-listing/" rel="noopener" target="_blank">https://www.smartone.com/tc/home/mobile-service-plans/5G-listing/</a></div>
+<div class="source-item"><strong>HKBN 流动通讯：</strong> <a href="https://www.hkbn.net/personal/mobile/en" rel="noopener" target="_blank">https://www.hkbn.net/personal/mobile/en</a></div>
+<div class="source-item"><strong>MO+：</strong> <a href="https://web.three.com.hk/promo/moplusmgm/index.html" rel="noopener" target="_blank">https://web.three.com.hk/promo/moplusmgm/index.html</a></div>
+</div>
+<div class="note warning"><strong>核验提醒：</strong>香港运营商优惠更新频繁，部分最低价只在输入转台资料、身份证资格或付款方式后显示。用于正式销售、采购或管理层汇报前，应再次核对结账页、条款细则、行政费、合约到期价格及活动截止日期。</div>
+</section>
+</main>
+<footer>香港通讯市场基础资料调研 · HTML展示版 · 2026-07-16</footer>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const operatorFilter = document.getElementById('operatorFilter');
+    const items = [...document.querySelectorAll('.searchable')];
+
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const op = operatorFilter.value;
+      items.forEach(item=>{
+        const text = item.innerText.toLowerCase();
+        const matchesText = !q || text.includes(q);
+        const matchesOp = op === 'all' || item.dataset.operator === op;
+        item.classList.toggle('hidden', !(matchesText && matchesOp));
+      });
+    }
+    searchInput.addEventListener('input', applyFilters);
+    operatorFilter.addEventListener('change', applyFilters);
+  </script>
+</body>
+</html>
